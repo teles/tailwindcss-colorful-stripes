@@ -1,6 +1,6 @@
 {
   "name": "tailwindcss-colorful-stripes",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tailwind CSS v4 plugin for striped backgrounds, with as many colors as you like",
   "keywords": [
     "tailwindcss",
