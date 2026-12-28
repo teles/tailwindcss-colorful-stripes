@@ -72,7 +72,7 @@ Click one to open it in the playground, see its classes and make it yours.
   </tr>
   <tr>
     <td align="center">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/#examples"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/notebook.png" alt="Notebook stripes" width="260"></a>
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=white_5,sky-300_1px&amp;angle=180&amp;margin"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/notebook.png" alt="Notebook stripes" width="260"></a>
       <strong>Notebook</strong>
     </td>
     <td align="center">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { standalone, toCss } from '../playground/compile.js';
-import { allClasses, DEFAULT, EXAMPLES } from '../playground/examples.js';
+import { standalone, toCss, toStandalone } from '../playground/compile.js';
+import { DEFAULT, EXAMPLES } from '../playground/examples.js';
 import { fromQuery, moveDivider, readWidth, shares, toClasses, toQuery } from '../playground/state.js';
 
 const equal = { ...DEFAULT.state, unit: 'equal' as const };
@@ -19,9 +19,18 @@ it('shows CSS that works without Tailwind', async () => {
 });
 
 it('draws the margin of the notebook in a second layer', async () => {
-  const css = await toCss(allClasses(EXAMPLES.find((e) => e.name === 'Notebook')!));
+  const css = await toCss(toClasses(EXAMPLES.find((e) => e.name === 'Notebook')!.state));
   expect(css).toMatch(/::?before \{[^}]*background-image: linear-gradient\([^;]*var\(--color-rose-400\)/);
   expect(css).toMatch(/::?before \{[^}]*content:/);
+});
+
+it('shows one rule for each layer', async () => {
+  const [stripes, margin] = (await toStandalone({ ...EXAMPLES.find((e) => e.name === 'Notebook')!.state, gap: 2 })).split('\n\n');
+  expect(stripes).toContain('var(--color-sky-300)');
+  expect(stripes).not.toContain('rose');
+  expect(margin).toMatch(/^\.stripes::before \{\n {2}content: '';/);
+  expect(margin).toContain('--stripes-gap: 0px;');
+  expect(margin).toContain('var(--color-rose-400)');
 });
 
 describe('state', () => {

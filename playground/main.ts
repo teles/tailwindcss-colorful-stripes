@@ -2,8 +2,8 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/red-hat-mono/400.css';
 import './style.css';
 import { parseColor } from '../src/parse.js';
-import { PALETTE, standalone, THEME_COLORS, toCss } from './compile.js';
-import { allClasses, DEFAULT, EXAMPLES, PRESETS, type Example } from './examples.js';
+import { PALETTE, THEME_COLORS, toCss, toStandalone } from './compile.js';
+import { DEFAULT, EXAMPLES, PRESETS, type Example } from './examples.js';
 import { fromQuery, moveDivider, readWidth, round, shares, toClasses, toQuery, type State, type Unit } from './state.js';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -25,9 +25,8 @@ function paint(name: string): string | undefined {
 
 let state: State = fromQuery(location.search, (name) => !!paint(name)) ?? structuredClone(DEFAULT.state);
 let format = 'tailwind';
-let css = '';
 const generated = document.head.appendChild(el('style'));
-document.head.append(el('style', { textContent: await toCss(EXAMPLES.concat(DEFAULT).map(allClasses).join(' ')) }));
+document.head.append(el('style', { textContent: await toCss(EXAMPLES.concat(DEFAULT).map((e) => toClasses(e.state)).join(' ')) }));
 // The controls show any palette color, even one that no class uses yet.
 document.head.append(el('style', { textContent: `:root { ${THEME_COLORS} }` }));
 
@@ -43,12 +42,12 @@ const address = () => location.pathname + (toQuery(state) === toQuery(DEFAULT.st
 async function update() {
   const mine = ++turn;
   const classes = toClasses(state);
-  const out = await toCss(classes);
+  const css = await toCss(classes);
+  const code = format === 'css' ? await toStandalone(state) : classes;
   if (mine !== turn) return; // a newer change is on its way
-  css = out;
   generated.textContent = css;
   $('#preview').className = classes;
-  $('#code').textContent = format === 'css' ? standalone(css) : classes;
+  $('#code').textContent = code;
 
   save();
 
@@ -238,7 +237,7 @@ $('#surprise').onclick = () => {
   const unit = random(['equal', 'spacing', 'spacing', 'percent'] as const);
   set({
     colors: Array.from({ length: random([2, 3, 3, 4, 5]) }, () => ({ name: anyColor() })),
-    unit, size: unit === 'percent' ? random([5, 8, 10, 12]) : random([1, 2, 3, 4, 6, 8]), gap: random([0, 0, 0, 0, 1, 2]), angle: random([0, 30, 45, 60, 90, 120, 135, 150]), repeat: true,
+    unit, size: unit === 'percent' ? random([5, 8, 10, 12]) : random([1, 2, 3, 4, 6, 8]), gap: random([0, 0, 0, 0, 1, 2]), angle: random([0, 30, 45, 60, 90, 120, 135, 150]), repeat: true, margin: false,
   }, { rows: true });
 };
 
@@ -257,10 +256,10 @@ async function copy(button: HTMLElement, text: string) {
   setTimeout(() => { button.textContent = before; }, 1500);
 }
 $('.cards').append(...EXAMPLES.map((e) => {
-  const classes = allClasses(e);
+  const classes = toClasses(e.state);
   const copyButton = el('button', { type: 'button', className: 'small', textContent: 'Copy', ariaLabel: `Copy the classes of ${e.name}`, onclick: () => copy(copyButton, classes) });
   const open = el('button', { type: 'button', className: 'small dark', textContent: 'Open in editor', ariaLabel: `Open ${e.name} in the editor`, onclick: () => { load(e); $('.editor').scrollIntoView({ block: 'start' }); } });
-  return el('article', {}, el('div', { className: `swatch-box ${e.frame ?? ''}` }, el('div', { className: classes })), el('div', { className: 'actions' }, ...(e.extra ? [] : [open]), copyButton), el('h3', { textContent: e.name }), el('code', {}, ...classes.split(' ').flatMap((c) => [el('span', { textContent: c }), ' '])));
+  return el('article', {}, el('div', { className: `swatch-box ${e.frame ?? ''}` }, el('div', { className: classes })), el('div', { className: 'actions' }, open, copyButton), el('h3', { textContent: e.name }), el('code', {}, ...classes.split(' ').flatMap((c) => [el('span', { textContent: c }), ' '])));
 }));
 for (const b of $$('[data-copy]')) b.onclick = () => copy(b, $(b.dataset.copy!).textContent!);
 $('#share').onclick = () => copy($('#share'), location.origin + location.pathname + toQuery(state));
