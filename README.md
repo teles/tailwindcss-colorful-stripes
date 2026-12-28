@@ -1,6 +1,6 @@
 # tailwindcss-colorful-stripes
 
-Striped backgrounds for Tailwind CSS v4, with as many colors as you like.
+Striped backgrounds for Tailwind CSS v4, with as many colors as you like. **[Try it in the playground](https://teles.dev.br/tailwindcss-colorful-stripes/)**, then copy the classes.
 
 ```html
 <div class="stripes-[red-500,amber-400,teal-600] stripes-w-4 stripes-45"></div>
