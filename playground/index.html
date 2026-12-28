@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colorful Stripes: striped backgrounds for Tailwind CSS</title>
+  <meta name="description" content="Tailwind CSS v4 plugin for striped backgrounds, with as many colors as you like. Pick colors, width and angle, then copy the classes.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.theme; if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./icon.svg" alt="" width="20" height="20">Colorful Stripes</a>
+    <nav><a href="#examples">Examples</a><a href="https://github.com/teles/tailwindcss-colorful-stripes#classes">Docs</a><a href="https://github.com/teles/tailwindcss-colorful-stripes">GitHub</a></nav>
+    <button id="theme" class="small" type="button">Dark</button>
+  </header>
+  <main>
+    <h1 class="hidden">Colorful Stripes editor</h1>
+    <section class="editor" aria-label="Editor">
+      <div class="stage"><div id="preview"></div></div>
+      <div class="output">
+        <div id="presets" role="group" aria-label="Presets"></div>
+        <div class="code">
+          <div class="bar-top">
+            <div class="segments" role="group" aria-label="Format"><button type="button" data-format="tailwind" aria-pressed="true">Tailwind</button><button type="button" data-format="css" aria-pressed="false">CSS</button></div>
+            <div class="buttons"><button type="button" class="small" id="share">Copy link</button><button type="button" class="small" data-copy="#code">Copy</button></div>
+          </div>
+          <pre tabindex="0"><code id="code"></code></pre>
+        </div>
+      </div>
+      <form class="panel" aria-label="Controls">
+        <div class="group">
+          <div class="line"><h2 id="count"></h2><span class="hint">Drag the dividers</span></div>
+          <div id="bar"></div>
+          <ul id="rows"></ul>
+          <p id="error" role="alert"></p>
+          <button type="button" id="add">+ Add a color</button>
+        </div>
+        <div class="group">
+          <div class="line"><h2>Stripe width</h2>
+            <div class="segments" role="group" aria-label="Unit"><button type="button" data-unit="equal">Equal</button><button type="button" data-unit="spacing">Spacing</button><button type="button" data-unit="percent">Percent</button></div>
+          </div>
+          <div class="line"><input type="range" id="size" aria-label="Stripe width"><output id="size-text" for="size"></output></div>
+        </div>
+        <div class="group">
+          <div class="line"><h2 id="angle-title">Angle</h2>
+            <div class="angle"><div id="dial" role="slider" tabindex="0" aria-labelledby="angle-title" aria-valuemin="0" aria-valuemax="359"><i></i></div><label class="field"><input type="number" id="angle" min="0" max="359" aria-labelledby="angle-title">deg</label></div>
+          </div>
+          <div class="quick"><button type="button" data-angle="0">0</button><button type="button" data-angle="45">45</button><button type="button" data-angle="90">90</button><button type="button" data-angle="135">135</button><button type="button" data-angle="180">180</button></div>
+        </div>
+        <div class="group">
+          <label class="line"><h2>Repeat</h2><input type="checkbox" role="switch" id="repeat"></label>
+          <button type="button" id="surprise">Surprise me</button>
+        </div>
+      </form>
+    </section>
+    <section id="examples"><h2>Examples</h2><div class="cards"></div></section>
+    <section id="install"><h2>Install</h2>
+      <div class="steps">
+        <div><h3>1. Install the plugin</h3><p class="command"><code id="npm">npm install -D tailwindcss-colorful-stripes</code><button type="button" class="small" data-copy="#npm">Copy</button></p></div>
+        <div><h3>2. Add it to your CSS, after Tailwind</h3><p class="command"><code id="css">@plugin "tailwindcss-colorful-stripes";</code><button type="button" class="small" data-copy="#css">Copy</button></p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>MIT license</span><a href="https://awesome-ideas.dev/ideas/colorful-stripes/">Idea #46 on Awesome Ideas</a><a href="https://css-tricks.com/striped-background-gradients/">Inspired by Kitty Giraudel’s Sass mixin</a></footer>
+  <div id="palette" popover aria-label="Choose a color"></div>
+</body>
+</html>
