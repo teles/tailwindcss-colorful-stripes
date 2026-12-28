@@ -32,6 +32,7 @@
 
 - **Any number of colors**, from your theme or from CSS: `red-500`, `brand`, `#fa9300`, `white/50`.
 - **Any width**, shared by all the stripes or different for each one.
+- **Transparent gaps** between the stripes, to let the background through.
 - **Any angle**, repeating or just once.
 - **Only CSS**: a gradient, with no JavaScript in the browser and no images.
 - **Works with everything in Tailwind**: `hover:`, `dark:`, `md:`, your theme and your prefix.
@@ -71,8 +72,8 @@ Click one to open it in the playground, see its classes and make it yours.
   </tr>
   <tr>
     <td align="center">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=green-600,white,red-600&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/italian-flag.png" alt="Italian flag stripes" width="260"></a>
-      <strong>Italian flag</strong>
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=sky-300_1px&amp;gap=5&amp;angle=180"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/notebook.png" alt="Notebook stripes" width="260"></a>
+      <strong>Notebook</strong>
     </td>
     <td align="center">
       <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=amber-400,orange-500,rose-500&amp;width=5&amp;angle=135&amp;once"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/retro-sunset.png" alt="Retro sunset stripes" width="260"></a>
@@ -104,6 +105,7 @@ Then add it to your CSS, after Tailwind:
 |---|---|
 | `stripes-[red-500,white]` | Stripes in these colors. Without a width, they share the background equally |
 | `stripes-w-4`, `stripes-w-1/4`, `stripes-w-[10%]` | Width of each stripe; the pattern repeats |
+| `stripes-gap-4`, `stripes-gap-px` | Transparent gap after each stripe, with the same values as the width |
 | `stripes-45`, `stripes-[0.25turn]` | Angle. The default is 45 degrees |
 | `stripes-once-[red-500,white]` | Does not repeat; the rest is transparent |
 
@@ -127,9 +129,28 @@ A list with a mistake, such as `rde-500`, generates no CSS.
 
 A plain number is a step of the spacing scale, as in `w-4`. Colors without a width use `stripes-w-*` or share what is left.
 
+### Gaps
+
+```html
+<div class="stripes-[sky-300_1px] stripes-gap-5 stripes-180"></div>
+```
+
+One color and a gap are enough for ruled paper. When the stripes share the background equally, the gaps are taken from the total. A pattern that repeats also ends with a gap; `stripes-once-*` only has them between the stripes.
+
 ### Angle
 
 As in any CSS gradient, the angle is the direction in which the colors advance, not the slope of the stripes: `stripes-90` makes vertical stripes, and `stripes-180` makes horizontal ones. Percentages are measured along that direction.
+
+### Two layers
+
+An element has one set of stripes, and `before:` gives it another. This is the notebook of the gallery, with its red margin:
+
+```html
+<div class="relative bg-amber-50
+            stripes-[sky-300_1px] stripes-gap-5 stripes-180
+            before:absolute before:inset-0
+            before:stripes-once-[transparent_10,rose-400_1px] before:stripes-90"></div>
+```
 
 ## Share what you made
 

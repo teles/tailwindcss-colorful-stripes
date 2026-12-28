@@ -22,8 +22,11 @@ const background = (classes: string, options = {}) => declaration('background-im
 describe('colors', () => {
   it('splits the background equally among any number of colors', async () => {
     expect(await background('stripes-[tomato,gold,teal]')).toBe(
-      'repeating-linear-gradient(var(--stripes-angle, 45deg), tomato 0% var(--stripes-auto), gold var(--stripes-auto) calc(var(--stripes-auto) * 2), teal calc(var(--stripes-auto) * 2) calc(var(--stripes-auto) * 3))');
-    expect(await declaration('--stripes-auto', 'stripes-[tomato,gold,teal]')).toBe('var(--stripes-w, calc(100% / 3))');
+      'repeating-linear-gradient(var(--stripes-angle, 45deg), '
+      + 'tomato 0 var(--stripes-auto), transparent 0 calc(var(--stripes-auto) + var(--stripes-gap, 0px)), '
+      + 'gold 0 calc(var(--stripes-auto) * 2 + var(--stripes-gap, 0px)), transparent 0 calc(var(--stripes-auto) * 2 + var(--stripes-gap, 0px) * 2), '
+      + 'teal 0 calc(var(--stripes-auto) * 3 + var(--stripes-gap, 0px) * 2), transparent 0 calc(var(--stripes-auto) * 3 + var(--stripes-gap, 0px) * 3))');
+    expect(await declaration('--stripes-auto', 'stripes-[tomato,gold,teal]')).toBe('var(--stripes-w, calc((100% - var(--stripes-gap, 0px) * 3) / 3))');
   });
 
   it('uses theme colors as variables and puts them in the theme', async () => {
@@ -35,12 +38,12 @@ describe('colors', () => {
   });
 
   it('follows the prefix', async () => {
-    expect(await background('tw:stripes-[red-500,white]', { options: 'prefix(tw)' })).toContain('var(--tw-color-red-500) 0%');
+    expect(await background('tw:stripes-[red-500,white]', { options: 'prefix(tw)' })).toContain('var(--tw-color-red-500) 0 ');
   });
 
   it('accepts CSS colors, with commas or spaces inside', async () => {
     const out = await background('stripes-[#fa9300,rgb(250_147_0),rgba(1,2,3,0.5),var(--mine),transparent]');
-    for (const c of ['#fa9300 0%', 'rgb(250 147 0) var', 'rgba(1,2,3,0.5) calc', 'var(--mine) calc', 'transparent calc']) expect(out).toContain(c);
+    for (const c of ['#fa9300', 'rgb(250 147 0)', 'rgba(1,2,3,0.5)', 'var(--mine)', 'transparent']) expect(out).toContain(`${c} 0 `);
   });
 
   it('accepts opacity', async () => {
@@ -61,12 +64,21 @@ describe('width', () => {
 
   it('can be set for each color', async () => {
     const out = await css('stripes-[red_10%,gold_4,teal_60%]');
-    expect(out).toContain('red 0% 10%, gold 10% calc(10% + calc(var(--spacing) * 4))');
+    expect(out).toContain('red 0 10%, transparent 0 calc(10% + var(--stripes-gap, 0px)), gold 0 calc(10% + calc(var(--spacing) * 4) + var(--stripes-gap, 0px))');
     expect(out).not.toContain('--stripes-auto:');
   });
 
   it('shares what is left among the colors without a width', async () => {
-    expect(await declaration('--stripes-auto', 'stripes-[red_10%,gold,teal,navy_30%]')).toBe('var(--stripes-w, calc((100% - 10% - 30%) / 2))');
+    expect(await declaration('--stripes-auto', 'stripes-[red_10%,gold,teal,navy_30%]')).toBe('var(--stripes-w, calc((100% - 10% - 30% - var(--stripes-gap, 0px) * 4) / 2))');
+  });
+});
+
+describe('gap', () => {
+  it.each([['stripes-gap-4', 'calc(var(--spacing) * 4)'], ['stripes-gap-px', '1px'], ['stripes-gap-1/12', 'calc(1/12 * 100%)'], ['stripes-gap-[3%]', '3%']])(
+    '%s', async (name, value) => expect(await declaration('--stripes-gap', name)).toBe(value));
+  it('is only between the stripes when they do not repeat', async () => {
+    expect(await declaration('--stripes-auto', 'stripes-once-[red,gold]')).toBe('var(--stripes-w, calc((100% - var(--stripes-gap, 0px)) / 2))');
+    expect(await declaration('--stripes-auto', 'stripes-once-[red]')).toBe('var(--stripes-w, calc((100%) / 1))');
   });
 });
 
@@ -79,7 +91,8 @@ describe('angle', () => {
 describe('once', () => {
   it('does not repeat and leaves the rest transparent', async () => {
     expect(await background('stripes-once-[red,gold]')).toBe(
-      'linear-gradient(var(--stripes-angle, 45deg), red 0% var(--stripes-auto), gold var(--stripes-auto) calc(var(--stripes-auto) * 2), transparent calc(var(--stripes-auto) * 2))');
+      'linear-gradient(var(--stripes-angle, 45deg), red 0 var(--stripes-auto), transparent 0 calc(var(--stripes-auto) + var(--stripes-gap, 0px)), '
+      + 'gold 0 calc(var(--stripes-auto) * 2 + var(--stripes-gap, 0px)), transparent 0 calc(var(--stripes-auto) * 2 + var(--stripes-gap, 0px) * 2))');
   });
 });
 
@@ -92,5 +105,5 @@ it('works with variants', async () => {
 
 it('does not leak the width and the angle into nested stripes', async () => {
   const out = await css('stripes-45');
-  for (const name of ['w', 'angle']) expect(out).toMatch(new RegExp(`@property --stripes-${name} \\{\\s*syntax: "\\*";\\s*inherits: false;`));
+  for (const name of ['w', 'gap', 'angle']) expect(out).toMatch(new RegExp(`@property --stripes-${name} \\{\\s*syntax: "\\*";\\s*inherits: false;`));
 });

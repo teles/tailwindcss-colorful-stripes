@@ -16,9 +16,10 @@ const colorfulStripes: ReturnType<typeof plugin> = plugin(({ addBase, matchUtili
     return parsed ? toCss(parsed, { once }) : [];
   };
 
-  // Keeps the width and the angle of an element from leaking into striped elements inside it.
+  // Keeps the width, the gap and the angle of an element from leaking into striped elements inside it.
   addBase({
     '@property --stripes-w': { syntax: '"*"', inherits: 'false' },
+    '@property --stripes-gap': { syntax: '"*"', inherits: 'false' },
     '@property --stripes-angle': { syntax: '"*"', inherits: 'false' },
   });
 
@@ -29,7 +30,7 @@ const colorfulStripes: ReturnType<typeof plugin> = plugin(({ addBase, matchUtili
   );
   matchUtilities({ 'stripes-once': (value) => stripes(value, true) });
   matchUtilities(
-    { 'stripes-w': (value) => ({ '--stripes-w': value }) },
+    { 'stripes-w': (value) => ({ '--stripes-w': value }), 'stripes-gap': (value) => ({ '--stripes-gap': value }) },
     {
       values: values(({ value, fraction }) => {
         if (fraction) return /^\d+\/[1-9]\d*$/.test(fraction) ? `calc(${fraction} * 100%)` : undefined;
