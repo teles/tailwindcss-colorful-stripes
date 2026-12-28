@@ -38,58 +38,49 @@
 
 ## Gallery
 
-Click one to open it in the playground, change it and copy the classes.
+Click one to open it in the playground, see its classes and make it yours.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=6&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/awning.png" alt="Awning stripes" width="100%"></a>
-      <strong>Awning</strong><br>
-      <code>stripes-[red-600,white] stripes-w-6 stripes-90</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=6&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/awning.png" alt="Awning stripes" width="260"></a>
+      <strong>Awning</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=4&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/candy-cane.png" alt="Candy cane stripes" width="100%"></a>
-      <strong>Candy cane</strong><br>
-      <code>stripes-[red-600,white] stripes-w-4 stripes-45</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=4&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/candy-cane.png" alt="Candy cane stripes" width="260"></a>
+      <strong>Candy cane</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=yellow-400,neutral-900&amp;width=5&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/caution-tape.png" alt="Caution tape stripes" width="100%"></a>
-      <strong>Caution tape</strong><br>
-      <code>stripes-[yellow-400,neutral-900] stripes-w-5 stripes-45</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=yellow-400,neutral-900&amp;width=5&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/caution-tape.png" alt="Caution tape stripes" width="260"></a>
+      <strong>Caution tape</strong>
     </td>
   </tr>
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-500,orange-400,yellow-400,green-500,blue-500,purple-500&amp;angle=180"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/rainbow.png" alt="Rainbow stripes" width="100%"></a>
-      <strong>Rainbow</strong><br>
-      <code>stripes-[red-500,orange-400,yellow-400,green-500,blue-500,purple-500] stripes-180</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-500,orange-400,yellow-400,green-500,blue-500,purple-500&amp;angle=180"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/rainbow.png" alt="Rainbow stripes" width="260"></a>
+      <strong>Rainbow</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23c0c0c0,%23c0c000,%2300c0c0,%2300c000,%23c000c0,%23c00000,%230000c0&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/tv-off-the-air.png" alt="TV off the air stripes" width="100%"></a>
-      <strong>TV off the air</strong><br>
-      <code>stripes-[#c0c0c0,#c0c000,#00c0c0,#00c000,#c000c0,#c00000,#0000c0] stripes-90</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23c0c0c0,%23c0c000,%2300c0c0,%2300c000,%23c000c0,%23c00000,%230000c0&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/tv-off-the-air.png" alt="TV off the air stripes" width="260"></a>
+      <strong>TV off the air</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=blue-700_10,amber-50_2,sky-300_3,amber-50_2&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/deck-chair.png" alt="Deck chair stripes" width="100%"></a>
-      <strong>Deck chair</strong><br>
-      <code>stripes-[blue-700_10,amber-50_2,sky-300_3,amber-50_2] stripes-90</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=blue-700_10,amber-50_2,sky-300_3,amber-50_2&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/deck-chair.png" alt="Deck chair stripes" width="260"></a>
+      <strong>Deck chair</strong>
     </td>
   </tr>
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=green-600,white,red-600&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/italian-flag.png" alt="Italian flag stripes" width="100%"></a>
-      <strong>Italian flag</strong><br>
-      <code>stripes-[green-600,white,red-600] stripes-90</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=green-600,white,red-600&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/italian-flag.png" alt="Italian flag stripes" width="260"></a>
+      <strong>Italian flag</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=amber-400,orange-500,rose-500&amp;width=5&amp;angle=135&amp;once"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/retro-sunset.png" alt="Retro sunset stripes" width="100%"></a>
-      <strong>Retro sunset</strong><br>
-      <code>stripes-once-[amber-400,orange-500,rose-500] stripes-w-5 stripes-135</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=amber-400,orange-500,rose-500&amp;width=5&amp;angle=135&amp;once"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/retro-sunset.png" alt="Retro sunset stripes" width="260"></a>
+      <strong>Retro sunset</strong>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23ffefae,%23a72144,%23a1a39a&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/sanzo-wada-no-261.png" alt="Sanzo Wada No. 261 stripes" width="100%"></a>
-      <strong>Sanzo Wada No. 261</strong><br>
-      <code>stripes-[#ffefae,#a72144,#a1a39a] stripes-w-4 stripes-90</code>
+    <td align="center">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23ffefae,%23a72144,%23a1a39a&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/sanzo-wada-no-261.png" alt="Sanzo Wada No. 261 stripes" width="260"></a>
+      <strong>Sanzo Wada No. 261</strong>
     </td>
   </tr>
 </table>
