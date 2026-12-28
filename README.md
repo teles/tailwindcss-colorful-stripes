@@ -160,6 +160,16 @@ The address of the playground keeps up with every change, so you can bookmark it
 https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-500,amber-400,teal-600&width=4&angle=45
 ```
 
+## Alternatives
+
+Stripes in CSS are not new, and one of these may suit you better:
+
+- **Tailwind CSS on its own**: `bg-[repeating-linear-gradient(...)]` is enough for a pattern you use once. You write each color stop by hand.
+- [@designbycode/tailwindcss-stripes](https://github.com/designbycode/tailwindcss-stripes): animated stripes in one color, made for Tailwind CSS v3.
+- [tailwindcss-gradients](https://github.com/benface/tailwindcss-gradients): linear, radial and conic gradients, also repeating, with the colors named in the config. Archived.
+- [webspe.net](https://webspe.net/tools/en/stripe/): a visual editor for stripes, if you only need the CSS.
+- [web-toolbox.dev](https://web-toolbox.dev/en/tools/css-background-pattern-generator): stripes, dots and grids in two colors, as CSS or Tailwind CSS.
+
 ## Development
 
 ```bash
