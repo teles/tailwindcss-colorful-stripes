@@ -3,11 +3,12 @@
   --page: light-dark(#fbf9f5, #171614); --card: light-dark(#fff, #1f1e1b); --quiet: light-dark(#f4f2ed, #282622);
   --ink: light-dark(#1b1a18, #f3f0e9); --soft: light-dark(#66625b, #aaa59b); --line: light-dark(#dedad2, #3b3833); --bad: light-dark(#b3261e, #ff9b92);
   --mono: 'Red Hat Mono', ui-monospace, monospace;
-  font: 15px/1.5 'Instrument Sans Variable', system-ui, sans-serif;
   background: var(--page); color: var(--ink);
 }
 [data-theme='light'] { color-scheme: light; }
 [data-theme='dark'] { color-scheme: dark; }
+/* Not on the root, so that 1rem in the stripes is the usual 16px. */
+body { font: 15px/1.5 'Instrument Sans Variable', system-ui, sans-serif; }
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
@@ -72,6 +73,7 @@ pre:focus-visible { outline-offset: -3px; }
 #error { color: var(--bad); font-size: 13px; }
 #error:empty { display: none; }
 #add { border-style: dashed; background: none; font-size: 13px; }
+output { min-width: 84px; text-align: right; }
 input[type='range'] { flex: 1; min-width: 0; accent-color: var(--ink); }
 .angle { display: flex; align-items: center; gap: 8px; }
 #dial { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--page); cursor: grab; touch-action: none; }

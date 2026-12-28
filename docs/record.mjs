@@ -52,7 +52,7 @@ async function luckySeeds(count) {
 }
 
 async function video(scheme, seeds) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 690 }, colorScheme: scheme });
+  const page = await browser.newPage({ viewport: { width: 1200, height: 740 }, colorScheme: scheme });
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.addInitScript(drawCursor);
   await page.goto(URL_);
@@ -100,6 +100,15 @@ async function video(scheme, seeds) {
   }
   await page.mouse.up();
   await shot(350);
+  // Open a gap and close it.
+  const gap = await page.locator('#gap').boundingBox();
+  await move({ x: gap.x + 8, y: gap.y + gap.height / 2 });
+  await page.mouse.down();
+  await move({ x: gap.x + gap.width * 0.2, y: at.y }, 8);
+  await shot(500);
+  await move({ x: gap.x + gap.width * 0.045, y: at.y }, 6);
+  await page.mouse.up();
+  await shot(500);
   // Pick another color.
   await click('#rows li:nth-child(3) .swatch', 450);
   await click('#palette [title="violet-600"]', 600);
@@ -132,7 +141,7 @@ async function pictures() {
   await page.addStyleTag({ content: '.actions { display: none !important } .swatch-box { border: 0 !important }' });
   for (const card of await page.locator('.cards article').all()) {
     const name = (await card.locator('h3').textContent()).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-    if (['progress-bar', 'subtle-panel'].includes(name)) continue; // too faint for the gallery of the README
+    if (['progress-bar', 'subtle-panel', 'italian-flag'].includes(name)) continue; // not in the gallery of the README
     await card.locator('.swatch-box').screenshot({ path: join(OUT, `${name}.png`) });
   }
   // The name, filled with stripes made by the plugin itself.
@@ -150,8 +159,10 @@ async function pictures() {
 }
 
 await pictures();
-const seeds = await luckySeeds(4);
-await video('light', seeds);
-await video('dark', seeds);
+if (!process.argv.includes('--pictures')) {
+  const seeds = await luckySeeds(4);
+  await video('light', seeds);
+  await video('dark', seeds);
+}
 await browser.close();
 await server.close();

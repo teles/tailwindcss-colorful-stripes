@@ -3,7 +3,7 @@ import '@fontsource/red-hat-mono/400.css';
 import './style.css';
 import { parseColor } from '../src/parse.js';
 import { PALETTE, standalone, THEME_COLORS, toCss } from './compile.js';
-import { DEFAULT, EXAMPLES, PRESETS, type Example } from './examples.js';
+import { allClasses, DEFAULT, EXAMPLES, PRESETS, type Example } from './examples.js';
 import { fromQuery, moveDivider, readWidth, round, shares, toClasses, toQuery, type State, type Unit } from './state.js';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -27,7 +27,7 @@ let state: State = fromQuery(location.search, (name) => !!paint(name)) ?? struct
 let format = 'tailwind';
 let css = '';
 const generated = document.head.appendChild(el('style'));
-document.head.append(el('style', { textContent: await toCss(EXAMPLES.concat(DEFAULT).map((e) => toClasses(e.state)).join(' ')) }));
+document.head.append(el('style', { textContent: await toCss(EXAMPLES.concat(DEFAULT).map(allClasses).join(' ')) }));
 // The controls show any palette color, even one that no class uses yet.
 document.head.append(el('style', { textContent: `:root { ${THEME_COLORS} }` }));
 
@@ -61,6 +61,8 @@ async function update() {
   size.disabled = !shared;
   size.value = String(state.size);
   $('#size-text').textContent = state.unit === 'equal' ? 'shared equally' : !shared ? 'set per color' : state.unit === 'percent' ? `${state.size}%` : `${state.size} = ${state.size / 4}rem`;
+  $<HTMLInputElement>('#gap').value = String(state.gap);
+  $('#gap-text').textContent = state.gap ? `${state.gap} = ${state.gap / 4}rem` : 'none';
   const dial = $('#dial');
   dial.style.rotate = `${state.angle}deg`;
   dial.ariaValueNow = String(state.angle);
@@ -207,6 +209,7 @@ for (const b of $$('[data-unit]')) b.onclick = () => {
   set({ unit, size: unit === 'percent' ? 10 : 4, colors: state.colors.map(({ name }) => ({ name })) }, { rows: true });
 };
 $('#size').oninput = (e) => set({ size: Number((e.target as HTMLInputElement).value) });
+$('#gap').oninput = (e) => set({ gap: Number((e.target as HTMLInputElement).value) });
 $('#repeat').onchange = (e) => set({ repeat: (e.target as HTMLInputElement).checked });
 const turnTo = (angle: number) => set({ angle: ((Math.round(angle) % 360) + 360) % 360 });
 for (const b of $$('[data-angle]')) b.onclick = () => turnTo(Number(b.dataset.angle));
@@ -235,7 +238,7 @@ $('#surprise').onclick = () => {
   const unit = random(['equal', 'spacing', 'spacing', 'percent'] as const);
   set({
     colors: Array.from({ length: random([2, 3, 3, 4, 5]) }, () => ({ name: anyColor() })),
-    unit, size: unit === 'percent' ? random([5, 8, 10, 12]) : random([1, 2, 3, 4, 6, 8]), angle: random([0, 30, 45, 60, 90, 120, 135, 150]), repeat: true,
+    unit, size: unit === 'percent' ? random([5, 8, 10, 12]) : random([1, 2, 3, 4, 6, 8]), gap: random([0, 0, 0, 0, 1, 2]), angle: random([0, 30, 45, 60, 90, 120, 135, 150]), repeat: true,
   }, { rows: true });
 };
 
@@ -254,7 +257,7 @@ async function copy(button: HTMLElement, text: string) {
   setTimeout(() => { button.textContent = before; }, 1500);
 }
 $('.cards').append(...EXAMPLES.map((e) => {
-  const classes = toClasses(e.state);
+  const classes = allClasses(e);
   const copyButton = el('button', { type: 'button', className: 'small', textContent: 'Copy', ariaLabel: `Copy the classes of ${e.name}`, onclick: () => copy(copyButton, classes) });
   const open = el('button', { type: 'button', className: 'small dark', textContent: 'Open in editor', ariaLabel: `Open ${e.name} in the editor`, onclick: () => { load(e); $('.editor').scrollIntoView({ block: 'start' }); } });
   return el('article', {}, el('div', { className: `swatch-box ${e.frame ?? ''}` }, el('div', { className: classes })), el('div', { className: 'actions' }, open, copyButton), el('h3', { textContent: e.name }), el('code', {}, ...classes.split(' ').flatMap((c) => [el('span', { textContent: c }), ' '])));
