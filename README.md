@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://teles.dev.br/tailwindcss-colorful-stripes/">Open the playground</a> ·
+  <a href="https://codepen.io/teles/pen/jEwNybL">Try it on CodePen</a> ·
   <a href="#install">Install</a> ·
   <a href="#classes">Classes</a>
 </p>

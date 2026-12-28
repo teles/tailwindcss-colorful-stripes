@@ -21,5 +21,10 @@ export const EXAMPLES: Example[] = [
   { name: 'Subtle panel', short: 'Subtle', state: make('neutral-100,white', { unit: 'spacing', size: 3, angle: 135 }) },
   { name: 'Retro sunset', state: make('amber-400,orange-500,rose-500', { unit: 'spacing', size: 5, angle: 135, repeat: false }), frame: 'cream' },
   { name: 'Sanzo Wada No. 261', short: 'Wada 261', state: make('#ffefae,#a72144,#a1a39a', { unit: 'spacing', angle: 90 }) },
+  { name: 'Watermelon', state: make('red-500,lime-100 1,green-700 3', { angle: 180 }) },
+  { name: 'Bacon', state: make('red-800 3,rose-200 1,red-700 2,orange-100 2,red-900 1,rose-300 1', { angle: 100 }) },
+  { name: 'Barber pole', state: make('red-600,white,blue-700,white', { unit: 'spacing' }) },
+  // The blue stripe is twice as wide as the others.
+  { name: 'Thai flag', state: make('red-600,white,blue-900 33.34%,white,red-600', { angle: 180 }) },
 ];
 export const PRESETS = [DEFAULT, ...EXAMPLES.filter((e) => ['Awning', 'Caution tape', 'Rainbow', 'TV off the air', 'Sanzo Wada No. 261', 'Subtle panel'].includes(e.name))];

@@ -141,7 +141,7 @@ async function pictures() {
   await page.addStyleTag({ content: '.actions { display: none !important } .swatch-box { border: 0 !important }' });
   for (const card of await page.locator('.cards article').all()) {
     const name = (await card.locator('h3').textContent()).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-    if (['progress-bar', 'subtle-panel', 'italian-flag'].includes(name)) continue; // not in the gallery of the README
+    if (['progress-bar', 'subtle-panel', 'italian-flag', 'watermelon', 'bacon', 'barber-pole', 'thai-flag'].includes(name)) continue; // not in the gallery of the README
     await card.locator('.swatch-box').screenshot({ path: join(OUT, `${name}.png`) });
   }
   // The name, filled with stripes made by the plugin itself.
