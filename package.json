@@ -1,0 +1,64 @@
+{
+  "name": "tailwindcss-colorful-stripes",
+  "version": "0.0.0",
+  "description": "Tailwind CSS v4 plugin for striped backgrounds, with as many colors as you like",
+  "keywords": [
+    "tailwindcss",
+    "tailwindcss-plugin",
+    "tailwind",
+    "stripes",
+    "striped",
+    "background",
+    "gradient",
+    "pattern"
+  ],
+  "homepage": "https://github.com/teles/tailwindcss-colorful-stripes#readme",
+  "bugs": "https://github.com/teles/tailwindcss-colorful-stripes/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teles/tailwindcss-colorful-stripes.git"
+  },
+  "license": "MIT",
+  "author": "José Teles (https://github.com/teles)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit && tsc --noEmit -p playground",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build && pnpm test",
+    "playground": "vite playground",
+    "playground:build": "vite build playground"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/red-hat-mono": "^6.0.0",
+    "@tailwindcss/node": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
