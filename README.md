@@ -1,16 +1,106 @@
-# tailwindcss-colorful-stripes
+<p align="center">
+  <img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/logo.png" alt="Colorful Stripes" width="440">
+</p>
 
-Striped backgrounds for Tailwind CSS v4, with as many colors as you like. **[Try it in the playground](https://teles.dev.br/tailwindcss-colorful-stripes/)**, then copy the classes.
+<p align="center">
+  <a href="https://www.npmjs.com/package/tailwindcss-colorful-stripes"><img src="https://img.shields.io/npm/v/tailwindcss-colorful-stripes?color=fb2c36" alt="npm version"></a>
+  <a href="https://github.com/teles/tailwindcss-colorful-stripes/actions/workflows/release.yml"><img src="https://github.com/teles/tailwindcss-colorful-stripes/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <img src="https://img.shields.io/badge/tailwindcss-v4-ffb900" alt="Tailwind CSS v4">
+  <a href="https://github.com/teles/tailwindcss-colorful-stripes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-009689" alt="MIT license"></a>
+</p>
+
+<p align="center"><strong>Striped backgrounds for Tailwind CSS v4, with as many colors as you like.</strong></p>
+
+<p align="center">
+  <a href="https://teles.dev.br/tailwindcss-colorful-stripes/">Open the playground</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#classes">Classes</a>
+</p>
+
+<p align="center">
+  <a href="https://teles.dev.br/tailwindcss-colorful-stripes/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/demo-dark.webp">
+      <img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/demo-light.webp" alt="The playground: dragging widths, turning the angle, picking colors and copying the classes" width="100%">
+    </picture>
+  </a>
+</p>
 
 ```html
 <div class="stripes-[red-500,amber-400,teal-600] stripes-w-4 stripes-45"></div>
 ```
+
+- **Any number of colors**, from your theme or from CSS: `red-500`, `brand`, `#fa9300`, `white/50`.
+- **Any width**, shared by all the stripes or different for each one.
+- **Any angle**, repeating or just once.
+- **Only CSS**: a gradient, with no JavaScript in the browser and no images.
+- **Works with everything in Tailwind**: `hover:`, `dark:`, `md:`, your theme and your prefix.
+
+## Gallery
+
+Click one to open it in the playground, change it and copy the classes.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=6&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/awning.png" alt="Awning stripes" width="100%"></a>
+      <strong>Awning</strong><br>
+      <code>stripes-[red-600,white] stripes-w-6 stripes-90</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-600,white&amp;width=4&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/candy-cane.png" alt="Candy cane stripes" width="100%"></a>
+      <strong>Candy cane</strong><br>
+      <code>stripes-[red-600,white] stripes-w-4 stripes-45</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=yellow-400,neutral-900&amp;width=5&amp;angle=45"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/caution-tape.png" alt="Caution tape stripes" width="100%"></a>
+      <strong>Caution tape</strong><br>
+      <code>stripes-[yellow-400,neutral-900] stripes-w-5 stripes-45</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-500,orange-400,yellow-400,green-500,blue-500,purple-500&amp;angle=180"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/rainbow.png" alt="Rainbow stripes" width="100%"></a>
+      <strong>Rainbow</strong><br>
+      <code>stripes-[red-500,orange-400,yellow-400,green-500,blue-500,purple-500] stripes-180</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23c0c0c0,%23c0c000,%2300c0c0,%2300c000,%23c000c0,%23c00000,%230000c0&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/tv-off-the-air.png" alt="TV off the air stripes" width="100%"></a>
+      <strong>TV off the air</strong><br>
+      <code>stripes-[#c0c0c0,#c0c000,#00c0c0,#00c000,#c000c0,#c00000,#0000c0] stripes-90</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=blue-700_10,amber-50_2,sky-300_3,amber-50_2&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/deck-chair.png" alt="Deck chair stripes" width="100%"></a>
+      <strong>Deck chair</strong><br>
+      <code>stripes-[blue-700_10,amber-50_2,sky-300_3,amber-50_2] stripes-90</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=green-600,white,red-600&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/italian-flag.png" alt="Italian flag stripes" width="100%"></a>
+      <strong>Italian flag</strong><br>
+      <code>stripes-[green-600,white,red-600] stripes-90</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=amber-400,orange-500,rose-500&amp;width=5&amp;angle=135&amp;once"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/retro-sunset.png" alt="Retro sunset stripes" width="100%"></a>
+      <strong>Retro sunset</strong><br>
+      <code>stripes-once-[amber-400,orange-500,rose-500] stripes-w-5 stripes-135</code>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=%23ffefae,%23a72144,%23a1a39a&amp;width=4&amp;angle=90"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/sanzo-wada-no-261.png" alt="Sanzo Wada No. 261 stripes" width="100%"></a>
+      <strong>Sanzo Wada No. 261</strong><br>
+      <code>stripes-[#ffefae,#a72144,#a1a39a] stripes-w-4 stripes-90</code>
+    </td>
+  </tr>
+</table>
 
 ## Install
 
 ```bash
 npm install -D tailwindcss-colorful-stripes
 ```
+
+Then add it to your CSS, after Tailwind:
 
 ```css
 @import "tailwindcss";
@@ -50,6 +140,14 @@ A plain number is a step of the spacing scale, as in `w-4`. Colors without a wid
 
 As in any CSS gradient, the angle is the direction in which the colors advance, not the slope of the stripes: `stripes-90` makes vertical stripes, and `stripes-180` makes horizontal ones. Percentages are measured along that direction.
 
+## Share what you made
+
+The address of the playground keeps up with every change, so you can bookmark it or send it to someone:
+
+```text
+https://teles.dev.br/tailwindcss-colorful-stripes/?colors=red-500,amber-400,teal-600&width=4&angle=45
+```
+
 ## Development
 
 ```bash
@@ -58,7 +156,7 @@ pnpm test
 pnpm playground
 ```
 
-The playground compiles every change with the real Tailwind and this plugin, in the browser.
+The playground compiles every change with the real Tailwind and this plugin, in the browser. `pnpm record` makes the images of this page again, from the playground itself.
 
 ## Credits
 
@@ -66,4 +164,4 @@ Inspired by [Kitty Giraudel's Sass mixin](https://css-tricks.com/striped-backgro
 
 ## License
 
-MIT
+[MIT](https://github.com/teles/tailwindcss-colorful-stripes/blob/main/LICENSE)

@@ -46,7 +46,8 @@
     "test:watch": "vitest",
     "prepublishOnly": "pnpm build && pnpm test",
     "playground": "vite playground",
-    "playground:build": "vite build playground"
+    "playground:build": "vite build playground",
+    "record": "node docs/record.mjs"
   },
   "peerDependencies": {
     "tailwindcss": "^4.0.0"
@@ -56,6 +57,7 @@
     "@fontsource/red-hat-mono": "^6.0.0",
     "@tailwindcss/node": "^4.3.5",
     "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
