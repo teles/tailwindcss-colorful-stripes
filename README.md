@@ -72,7 +72,7 @@ Click one to open it in the playground, see its classes and make it yours.
   </tr>
   <tr>
     <td align="center">
-      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/?colors=sky-300_1px&amp;gap=5&amp;angle=180"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/notebook.png" alt="Notebook stripes" width="260"></a>
+      <a href="https://teles.dev.br/tailwindcss-colorful-stripes/#examples"><img src="https://raw.githubusercontent.com/teles/tailwindcss-colorful-stripes/main/docs/images/notebook.png" alt="Notebook stripes" width="260"></a>
       <strong>Notebook</strong>
     </td>
     <td align="center">
@@ -146,8 +146,8 @@ As in any CSS gradient, the angle is the direction in which the colors advance, 
 An element has one set of stripes, and `before:` gives it another. This is the notebook of the gallery, with its red margin:
 
 ```html
-<div class="relative bg-amber-50
-            stripes-[sky-300_1px] stripes-gap-5 stripes-180
+<div class="relative
+            stripes-[white_5,sky-300_1px] stripes-180
             before:absolute before:inset-0
             before:stripes-once-[transparent_10,rose-400_1px] before:stripes-90"></div>
 ```

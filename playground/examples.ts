@@ -1,6 +1,6 @@
 import { toClasses, type State } from './state.js';
 
-export interface Example { name: string; short?: string; state: State; /** Classes of the box around the stripes. */ frame?: string; /** A second layer, which the editor does not have. */ extra?: string }
+export interface Example { name: string; short?: string; state: State; /** Classes of the box around the stripes. */ frame?: string; /** A second layer. The editor has only one, so the card does not open there. */ extra?: string }
 /** Everything the element needs, to show and to copy. */
 export const allClasses = ({ state, extra }: Example) => [toClasses(state), extra].filter(Boolean).join(' ');
 const make = (colors: string, rest: Partial<State>): State => ({
@@ -20,7 +20,7 @@ export const EXAMPLES: Example[] = [
   { name: 'Deck chair', state: make('blue-700 10,amber-50 2,sky-300 3,amber-50 2', { unit: 'spacing', angle: 90 }) },
   { name: 'Progress bar', state: make('teal-500,teal-600', { unit: 'spacing', size: 2 }), frame: 'bar' },
   {
-    name: 'Notebook', state: make('sky-300 1px', { gap: 5, angle: 180 }), frame: 'cream',
+    name: 'Notebook', state: make('white 5,sky-300 1px', { angle: 180 }),
     extra: 'relative before:absolute before:inset-0 before:stripes-once-[transparent_10,rose-400_1px] before:stripes-90',
   },
   { name: 'Subtle panel', short: 'Subtle', state: make('neutral-100,white', { unit: 'spacing', size: 3, angle: 135 }) },

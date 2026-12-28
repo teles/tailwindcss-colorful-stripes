@@ -260,7 +260,7 @@ $('.cards').append(...EXAMPLES.map((e) => {
   const classes = allClasses(e);
   const copyButton = el('button', { type: 'button', className: 'small', textContent: 'Copy', ariaLabel: `Copy the classes of ${e.name}`, onclick: () => copy(copyButton, classes) });
   const open = el('button', { type: 'button', className: 'small dark', textContent: 'Open in editor', ariaLabel: `Open ${e.name} in the editor`, onclick: () => { load(e); $('.editor').scrollIntoView({ block: 'start' }); } });
-  return el('article', {}, el('div', { className: `swatch-box ${e.frame ?? ''}` }, el('div', { className: classes })), el('div', { className: 'actions' }, open, copyButton), el('h3', { textContent: e.name }), el('code', {}, ...classes.split(' ').flatMap((c) => [el('span', { textContent: c }), ' '])));
+  return el('article', {}, el('div', { className: `swatch-box ${e.frame ?? ''}` }, el('div', { className: classes })), el('div', { className: 'actions' }, ...(e.extra ? [] : [open]), copyButton), el('h3', { textContent: e.name }), el('code', {}, ...classes.split(' ').flatMap((c) => [el('span', { textContent: c }), ' '])));
 }));
 for (const b of $$('[data-copy]')) b.onclick = () => copy(b, $(b.dataset.copy!).textContent!);
 $('#share').onclick = () => copy($('#share'), location.origin + location.pathname + toQuery(state));
