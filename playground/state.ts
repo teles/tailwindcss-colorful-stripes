@@ -2,7 +2,7 @@ import { parseWidth, split } from '../src/parse.js';
 
 export type Unit = 'equal' | 'spacing' | 'percent';
 export interface Color { name: string; width?: string }
-export interface State { colors: Color[]; unit: Unit; size: number; /** In steps of the spacing scale. */ gap: number; angle: number; repeat: boolean; /** The red line of a notebook, in a second layer. The controls do not change it. */ margin?: boolean }
+export interface State { colors: Color[]; unit: Unit; size: number; /** In steps of the spacing scale. */ gap: number; angle: number; repeat: boolean; /** The red line of a notebook, in a second layer. The controls do not change it. */ margin: boolean }
 
 export const MARGIN = 'stripes-once-[transparent_10,rose-400_1px] stripes-90';
 

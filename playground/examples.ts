@@ -3,7 +3,7 @@ import type { State } from './state.js';
 export interface Example { name: string; short?: string; state: State; /** Classes of the box around the stripes. */ frame?: string }
 const make = (colors: string, rest: Partial<State>): State => ({
   colors: colors.split(',').map((c) => { const [name = '', width] = c.split(' '); return width ? { name, width } : { name }; }),
-  unit: 'equal', size: 4, gap: 0, angle: 45, repeat: true, ...rest,
+  unit: 'equal', size: 4, gap: 0, angle: 45, repeat: true, margin: false, ...rest,
 });
 
 export const DEFAULT: Example = { name: 'Default', state: make('red-500,amber-400,teal-600', { unit: 'spacing' }) };

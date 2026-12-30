@@ -24,6 +24,11 @@ it('draws the margin of the notebook in a second layer', async () => {
   expect(css).toMatch(/::?before \{[^}]*content:/);
 });
 
+it.each([DEFAULT, ...EXAMPLES])('$name replaces everything the notebook sets', ({ state }) => {
+  const notebook = EXAMPLES.find((e) => e.name === 'Notebook')!.state;
+  expect(toClasses({ ...notebook, ...state })).toBe(toClasses(state));
+});
+
 it('shows one rule for each layer', async () => {
   const [stripes, margin] = (await toStandalone({ ...EXAMPLES.find((e) => e.name === 'Notebook')!.state, gap: 2 })).split('\n\n');
   expect(stripes).toContain('var(--color-sky-300)');
@@ -56,7 +61,7 @@ describe('link', () => {
   });
   it('is readable and keeps every kind of value', () => {
     expect(toQuery(DEFAULT.state)).toBe('?colors=red-500,amber-400,teal-600&width=4&angle=45');
-    const state = { colors: [{ name: 'rgb(1, 2, 3)', width: '10%' }, { name: '#fa9300' }, { name: 'red-500/50' }], unit: 'percent' as const, size: 12, gap: 2.5, angle: 0, repeat: false };
+    const state = { colors: [{ name: 'rgb(1, 2, 3)', width: '10%' }, { name: '#fa9300' }, { name: 'red-500/50' }], unit: 'percent' as const, size: 12, gap: 2.5, angle: 0, repeat: false, margin: false };
     expect(toClasses(fromQuery(toQuery(state), any)!)).toBe(toClasses(state));
   });
   it.each(['', '?colors=', '?colors=nope,red', '?colors=red_wide', '?colors=red_1_2', '?colors=red&angle=999', '?colors=red&angle=x', '?colors=red&gap=-1', '?colors=red&gap=x', `?colors=${'red,'.repeat(60)}red`])(
