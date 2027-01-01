@@ -84,12 +84,18 @@ function drawBar() {
   if (bar.children.length !== n * 2 - 1) {
     bar.replaceChildren(...state.colors.flatMap((_, i) => (i ? [divider(i - 1), el('span')] : [el('span')])));
   }
-  shares(state).forEach((share, i) => {
+  const all = shares(state);
+  all.forEach((share, i) => {
     const block = bar.children[i * 2] as HTMLElement;
     block.style.flexGrow = String(share);
     block.style.background = paint(state.colors[i]!.name) ?? '';
     const next = bar.children[i * 2 + 1];
-    if (next) { next.ariaValueNow = String(round(share, 0.01)); next.ariaLabel = `Width of ${state.colors[i]!.name}`; }
+    if (next) {
+      next.ariaValueNow = String(round(share, 0.01));
+      next.ariaValueMin = '0';
+      next.ariaValueMax = String(round(share + all[i + 1]!, 0.01));
+      next.ariaLabel = `Width of ${state.colors[i]!.name}`;
+    }
   });
 }
 function divider(i: number) {
@@ -117,12 +123,18 @@ const indexOf = (row: Element) => [...$('#rows').children].indexOf(row);
 function showWidths() {
   $$('#rows .width').forEach((input, i) => { (input as HTMLInputElement).value = state.colors[i]!.width ?? ''; });
 }
+// The error line is shared, so an input only clears it when the shown message is its own.
+let failing: HTMLInputElement | null = null;
 function fail(input: HTMLInputElement, message: string) {
   input.ariaInvalid = String(!!message);
+  if (message) failing = input;
+  else if (input !== failing) return;
+  else failing = null;
   $('#error').textContent = message;
 }
 function drawRows() {
-  fail(el('input'), '');
+  failing = null;
+  $('#error').textContent = '';
   $('#rows').replaceChildren(...state.colors.map((color) => {
     const row = el('li');
     const handle = el('button', { type: 'button', className: 'handle', textContent: '⠿', ariaLabel: `Move ${color.name}`, title: 'Drag, or use the arrow keys' });
