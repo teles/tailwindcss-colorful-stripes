@@ -43,7 +43,10 @@ export function moveDivider(state: State, i: number, delta: number): State {
   const step = state.unit === 'spacing' ? 0.5 : 1;
   const all = shares(state);
   const pair = all[i]! + all[i + 1]!;
-  const first = round(Math.min(Math.max(all[i]! + delta, step), pair - step), step);
+  // With less than a step for each, there is nowhere to put the divider.
+  if (pair < 2 * step) return state;
+  // Rounding comes before the cap, so that it never pushes the neighbor below a step. The cap is rounded too, so that the width is written as `49.6` and not `49.599999999999994`.
+  const first = Math.min(round(Math.max(all[i]! + delta, step), step), round(pair - step, 0.01));
   const suffix = state.unit === 'spacing' ? '' : '%';
   const colors = state.colors.with(i, { ...state.colors[i]!, width: `${first}${suffix}` })
     .with(i + 1, { ...state.colors[i + 1]!, width: `${round(pair - first, 0.01)}${suffix}` });

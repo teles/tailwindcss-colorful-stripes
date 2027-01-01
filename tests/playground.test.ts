@@ -52,6 +52,24 @@ describe('state', () => {
     expect(moveDivider(DEFAULT.state, 0, 99).colors.map((c) => c.width)).toEqual(['7.5', '0.5', undefined]);
     expect(moveDivider(DEFAULT.state, 1, -99).colors.map((c) => c.width)).toEqual([undefined, '0.5', '7.5']);
   });
+  // The widths go into the classes as they are, so these compare the exact text.
+  const pair = (unit: 'spacing' | 'percent', first: string, second: string) => ({ ...DEFAULT.state, unit, colors: [{ name: 'red-500', width: first }, { name: 'amber-400', width: second }] });
+  const widths = (state: typeof DEFAULT.state) => state.colors.map((c) => c.width);
+  it('keeps the neighbor a step wide even when the total is not round', () => {
+    expect(widths(moveDivider(pair('percent', '30%', '20.6%'), 0, 100))).toEqual(['49.6%', '1%']);
+    expect(widths(moveDivider(pair('percent', '33.3%', '17.3%'), 0, 100))).toEqual(['49.6%', '1%']);
+    expect(widths(moveDivider(pair('percent', '10.1%', '10.2%'), 0, 100))).toEqual(['19.3%', '1%']);
+    expect(widths(moveDivider(pair('percent', '10.1%', '10.2%'), 0, 1))).toEqual(['11%', '9.3%']);
+    expect(widths(moveDivider(pair('percent', '10.1%', '10.2%'), 0, -100))).toEqual(['1%', '19.3%']);
+    expect(widths(moveDivider(pair('spacing', '2.3', '1.3'), 0, 100))).toEqual(['3.1', '0.5']);
+    expect(toClasses(moveDivider(pair('percent', '33.3%', '17.3%'), 0, 100))).toBe('stripes-[red-500_49.6%,amber-400_1%] stripes-45');
+  });
+  it('leaves the pair alone when it is narrower than two steps', () => {
+    const narrow = pair('percent', '0.2%', '0.2%');
+    expect(widths(moveDivider(narrow, 0, 100))).toEqual(['0.2%', '0.2%']);
+    expect(widths(moveDivider(narrow, 0, -100))).toEqual(['0.2%', '0.2%']);
+    expect(moveDivider(narrow, 0, 1)).toBe(narrow);
+  });
 });
 
 describe('link', () => {
